@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.argy.ucp2pam_0128"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
