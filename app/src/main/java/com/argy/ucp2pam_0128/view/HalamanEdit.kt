@@ -1,7 +1,8 @@
 package com.argy.ucp2pam_0128.view
 
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -65,9 +66,11 @@ fun EditHewanScreen(
                     }
                 },
                 modifier = Modifier
+                    .fillMaxSize()
                     .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .fillMaxWidth()
             )
         }
     }
