@@ -42,6 +42,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -166,6 +167,7 @@ fun FormTambahHewan(
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
     var expandedJenis by remember { mutableStateOf(false) }
+    val keyboardController = LocalSoftwareKeyboardController.current
     val daftarJenis = listOf("Sapi", "Kambing", "Domba", "Kerbau", "Ayam")
 
     Column(
@@ -183,7 +185,14 @@ fun FormTambahHewan(
 
         ExposedDropdownMenuBox(
             expanded = expandedJenis,
-            onExpandedChange = { if (enabled) expandedJenis = !expandedJenis }
+            onExpandedChange = { isExpanded ->
+                if (enabled) {
+                    if (isExpanded) {
+                        keyboardController?.hide()
+                    }
+                    expandedJenis = isExpanded
+                }
+            }
         ) {
             OutlinedTextField(
                 value = detailHewan.jenis,
