@@ -20,7 +20,7 @@ interface ContainerApp {
 
 class DefaultContainerApp(context: Context) : ContainerApp {
 
-    private val baseUrl = "http://10.0.2.2:3000/api/v1/"
+    private val baseUrl = "http://192.168.18.76:3000/api/v1/"
 
     override val tokenManager: TokenManager = TokenManager(context)
 

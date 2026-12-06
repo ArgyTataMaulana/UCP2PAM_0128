@@ -38,10 +38,6 @@ class HomeViewModel(
     val username: String
         get() = tokenManager.getUsername()
 
-    init {
-        loadHewan()
-    }
-
     fun loadHewan() {
         viewModelScope.launch {
             statusUiHewan = StatusUiHewan.Loading
