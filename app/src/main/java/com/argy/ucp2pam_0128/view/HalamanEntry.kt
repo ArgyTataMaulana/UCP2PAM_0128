@@ -17,7 +17,11 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DividerDefaults
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -161,6 +165,8 @@ fun FormTambahHewan(
     enabled: Boolean = true
 ) {
     var showDatePicker by remember { mutableStateOf(false) }
+    var expandedJenis by remember { mutableStateOf(false) }
+    val daftarJenis = listOf("Sapi", "Kambing", "Domba", "Kerbau", "Ayam")
 
     Column(
         modifier = modifier,
@@ -175,14 +181,39 @@ fun FormTambahHewan(
             singleLine = true
         )
 
-        OutlinedTextField(
-            value = detailHewan.jenis,
-            onValueChange = { onValueChange(detailHewan.copy(jenis = it)) },
-            label = { Text(stringResource(R.string.jenis_hewan)) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = enabled,
-            singleLine = true
-        )
+        ExposedDropdownMenuBox(
+            expanded = expandedJenis,
+            onExpandedChange = { if (enabled) expandedJenis = !expandedJenis }
+        ) {
+            OutlinedTextField(
+                value = detailHewan.jenis,
+                onValueChange = {},
+                readOnly = true,
+                label = { Text(stringResource(R.string.jenis_hewan)) },
+                trailingIcon = {
+                    ExposedDropdownMenuDefaults.TrailingIcon(expanded = expandedJenis)
+                },
+                modifier = Modifier
+                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled)
+                    .fillMaxWidth(),
+                enabled = enabled,
+                singleLine = true
+            )
+            ExposedDropdownMenu(
+                expanded = expandedJenis,
+                onDismissRequest = { expandedJenis = false }
+            ) {
+                daftarJenis.forEach { opsi ->
+                    DropdownMenuItem(
+                        text = { Text(opsi) },
+                        onClick = {
+                            onValueChange(detailHewan.copy(jenis = opsi))
+                            expandedJenis = false
+                        }
+                    )
+                }
+            }
+        }
 
         OutlinedTextField(
             value = detailHewan.harga,
